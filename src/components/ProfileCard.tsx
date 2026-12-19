@@ -58,6 +58,8 @@ export function ProfileCard({ name, role, skills, portrait, portfolioUrl, experi
           <a
             className="profile-action"
             href={portfolioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={0}
           >
             Portfolio <span className="outbound-icon" aria-hidden="true" />

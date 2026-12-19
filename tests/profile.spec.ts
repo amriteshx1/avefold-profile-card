@@ -114,18 +114,16 @@ test('supports keyboard controls and respects reduced motion', async ({ page, br
   await expect(page.getByRole('link', { name: /GitHub contributions in/ })).toBeFocused();
 });
 
-test('shows experience and opens the GitHub total in a new tab', async ({ page, context }) => {
+test('shows experience and opens external links in new tabs', async ({ page, context }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.goto('/');
   const experience = page.getByRole('region', { name: 'Experience' });
   await expect(experience.getByRole('listitem')).toHaveCount(2);
-  await expect(experience.getByText(/UK stealth startup/)).toBeVisible();
-  await expect(experience.getByText(/Dodox\.in/)).toBeVisible();
+  await expect(experience.getByText('UK stealth startup · Jan–Jul 2026')).toBeVisible();
+  await expect(experience.getByText('Dodox.in · Nov–Dec 2025')).toBeVisible();
   const contributionStrip = page.getByRole('link', {
     name: `${activity.contributions.toLocaleString('en-US')} GitHub contributions in ${activity.through.slice(0, 4)}`,
   });
-  const githubUrl = `https://github.com/${activity.username}`;
-  await expect(contributionStrip).toHaveAttribute('href', githubUrl);
   await expect(page.locator('#contribution-date time')).toHaveAttribute('datetime', activity.through);
   await expect(page.getByRole('button')).toHaveCount(2);
   await expect(page.getByText('Longest streak')).toHaveCount(0);
@@ -133,10 +131,18 @@ test('shows experience and opens the GitHub total in a new tab', async ({ page, 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
   const profileUrl = page.url();
-  await context.route(githubUrl, (route) => route.fulfill({ body: 'GitHub profile' }));
-  const [githubTab] = await Promise.all([context.waitForEvent('page'), contributionStrip.click()]);
-  await expect(githubTab).toHaveURL(githubUrl);
-  await expect(page).toHaveURL(profileUrl);
+  const externalLinks = [
+    { link: page.getByRole('link', { name: 'Portfolio' }), url: 'https://amritesh.cv/' },
+    { link: contributionStrip, url: `https://github.com/${activity.username}` },
+  ];
+  for (const { link, url } of externalLinks) {
+    await expect(link).toHaveAttribute('href', url);
+    await context.route(url, (route) => route.fulfill({ body: 'External profile' }));
+    const [tab] = await Promise.all([context.waitForEvent('page'), link.click()]);
+    await expect(tab).toHaveURL(url);
+    await expect(page).toHaveURL(profileUrl);
+    await tab.close();
+  }
 });
 
 test('passes the profile to native sharing when available', async ({ page }) => {

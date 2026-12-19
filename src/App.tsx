@@ -7,9 +7,9 @@ const profile = {
   role: 'Software Engineer',
   skills: ['TypeScript', 'React', 'Node.js'],
   portrait,
-  portfolioUrl: 'https://www.amritesh.site/',
+  portfolioUrl: 'https://amritesh.cv/',
   experience: [
-    { role: 'Software Engineer (Contract)', organization: 'UK stealth startup', detail: 'Remote' },
+    { role: 'Software Engineer (Contract)', organization: 'UK stealth startup', detail: 'Jan–Jul 2026' },
     { role: 'Full-Stack Intern', organization: 'Dodox.in', detail: 'Nov–Dec 2025' },
   ],
 };

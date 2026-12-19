@@ -16,8 +16,8 @@
   --muted: #545651;
   --border: #d2d3ce;
   --rule: #ddded8;
-  --action: rgb(61 65 53 / 6%);
-  --action-hover: rgb(61 65 53 / 12%);
+  --action: rgb(255 255 255 / 56%);
+  --action-hover: rgb(255 255 255 / 76%);
   --action-border: rgb(53 58 46 / 16%);
   --input: #fff;
   --focus: #467300;
@@ -27,7 +27,9 @@
   --lime-hover: #b0eb2b;
   --lime-ink: #1c2609;
   --status-dot: #528300;
-  --edge-light: rgb(141 207 12 / 15%);
+  --edge-tint: 154 219 8;
+  --edge-strength: 55%;
+  --edge-reach: 8rem;
   --shadow: rgb(22 25 18 / 11%);
   --lime-shadow: rgb(92 145 10 / 15%);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -49,7 +51,9 @@
   --switch: #35451d;
   --switch-knob: #b7e962;
   --status-dot: #a0da2b;
-  --edge-light: rgb(143 219 0 / 43%);
+  --edge-tint: 143 219 0;
+  --edge-strength: 32%;
+  --edge-reach: 7.5rem;
   --shadow: rgb(0 0 0 / 42%);
   --lime-shadow: rgb(148 222 0 / 18%);
 }
@@ -114,7 +118,20 @@ button {
   padding: 1.25rem clamp(1rem, 5vw, 1.75rem) 1.5rem;
   border: 1px solid var(--border);
   border-radius: 1.375rem;
-  background: radial-gradient(ellipse 82% 6rem at 50% 104%, var(--edge-light), transparent 100%), var(--surface);
+  /* Ease both ends of the tint so it blends into the card without a hard edge. */
+  background:
+    linear-gradient(
+      to top,
+      rgb(var(--edge-tint) / var(--edge-strength)),
+      rgb(var(--edge-tint) / calc(var(--edge-strength) * 0.94)) calc(var(--edge-reach) * 0.14),
+      rgb(var(--edge-tint) / calc(var(--edge-strength) * 0.81)) calc(var(--edge-reach) * 0.28),
+      rgb(var(--edge-tint) / calc(var(--edge-strength) * 0.60)) calc(var(--edge-reach) * 0.43),
+      rgb(var(--edge-tint) / calc(var(--edge-strength) * 0.40)) calc(var(--edge-reach) * 0.57),
+      rgb(var(--edge-tint) / calc(var(--edge-strength) * 0.20)) calc(var(--edge-reach) * 0.71),
+      rgb(var(--edge-tint) / calc(var(--edge-strength) * 0.06)) calc(var(--edge-reach) * 0.86),
+      transparent var(--edge-reach)
+    ),
+    var(--surface);
   box-shadow: 0 0.75rem 2rem var(--shadow);
 }
 
